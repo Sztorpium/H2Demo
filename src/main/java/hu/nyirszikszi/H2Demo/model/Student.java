@@ -18,7 +18,7 @@ public class Student {
     @Column(nullable = false)
     private String email;
 
-    public Student(Long name, String email) {
+    public Student(String name, String email) {
         this.name = name;
         this.email = email;
     }

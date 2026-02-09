@@ -1,6 +1,7 @@
 package hu.nyirszikszi.H2Demo.service;
 
 import hu.nyirszikszi.H2Demo.model.Student;
+import hu.nyirszikszi.H2Demo.model.StudentCreateRequest;
 import hu.nyirszikszi.H2Demo.repository.StudentRepository;
 import org.springframework.stereotype.Service;
 
@@ -21,6 +22,14 @@ public class StudentService {
     public Student findById(Long id) {
         return repository.findById(id)
                 .orElseThrow(() -> new IllegalArgumentException("Nincs ilyen diák: " + id));
+    }
+
+    public Student create(StudentCreateRequest request) {
+        repository.findByEmail(request.email()).ifPresent(s -> {
+            throw new IllegalArgumentException("Ezzel az e-maillel már van diák:" + request.email());
+        });
+
+        return repository.save(new Student(request.name(), request.email()));
     }
 
 }
