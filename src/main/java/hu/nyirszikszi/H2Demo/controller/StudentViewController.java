@@ -4,8 +4,7 @@ import hu.nyirszikszi.H2Demo.model.StudentCreateRequest;
 import hu.nyirszikszi.H2Demo.service.StudentService;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.*;
 
 
 @Controller
@@ -29,6 +28,20 @@ public class StudentViewController {
     public String createForm(Model model) {
         model.addAttribute("students", new StudentCreateRequest("", ""));
         return "students/new";
+    }
+
+    //űrlap törlése
+    @PostMapping
+    public String create(@ModelAttribute("student") StudentCreateRequest request) {
+        service.create(request);
+        return "redirect:/students";
+    }
+
+    //Tőrlés gomb
+    @PostMapping("/{id}/delete")
+    public String delete(@PathVariable Long id) {
+        service.delete(id);
+        return "redirect:/students";
     }
 
 }
