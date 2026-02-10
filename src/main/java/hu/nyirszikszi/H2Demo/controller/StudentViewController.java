@@ -1,5 +1,6 @@
 package hu.nyirszikszi.H2Demo.controller;
 
+import hu.nyirszikszi.H2Demo.model.StudentCreateRequest;
 import hu.nyirszikszi.H2Demo.service.StudentService;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -24,5 +25,10 @@ public class StudentViewController {
     }
 
     //új diák űrlap
+    @GetMapping("new")
+    public String createForm(Model model) {
+        model.addAttribute("students", new StudentCreateRequest("", ""));
+        return "students/new";
+    }
 
 }
