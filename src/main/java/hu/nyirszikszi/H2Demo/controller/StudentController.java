@@ -1,7 +1,9 @@
 package hu.nyirszikszi.H2Demo.controller;
 
 import hu.nyirszikszi.H2Demo.model.Student;
+import hu.nyirszikszi.H2Demo.model.StudentCreateRequest;
 import hu.nyirszikszi.H2Demo.service.StudentService;
+import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -25,5 +27,16 @@ public class StudentController {
         return service.findById(id);
     }
 
+    @PostMapping
+    @ResponseStatus(HttpStatus.CREATED)
+    public Student create(@RequestBody StudentCreateRequest request) {
+        return service.create(request);
+    }
+
+    @DeleteMapping("/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void delete(@PathVariable Long id) {
+        service.delete(id);
+    }
 
 }
