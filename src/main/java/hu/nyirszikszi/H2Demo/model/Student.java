@@ -13,7 +13,7 @@ public class Student {
     private Long id;
 
     @Column(nullable = false)
-    private Long name;
+    private String name;
 
     @Column(nullable = false)
     private String email;
@@ -27,7 +27,7 @@ public class Student {
         return id;
     }
 
-    public Long getName() {
+    public String getName() {
         return name;
     }
 
@@ -35,7 +35,7 @@ public class Student {
         return email;
     }
 
-    public void setName(Long name) {
+    public void setName(String name) {
         this.name = name;
     }
 
